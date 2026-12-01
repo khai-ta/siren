@@ -93,6 +93,7 @@ def parse_args() -> argparse.Namespace:
 def run_investigation(
     metrics_csv: str | Path,
     reindex: bool = True,
+    ablations: dict[str, bool] | None = None,
 ) -> dict[str, Any]:
     metrics_path, logs_path, traces_path, docs_path, incident_name = _resolve_bundle_paths(Path(metrics_csv))
 
@@ -135,6 +136,7 @@ def run_investigation(
         window_end=window_end,
         incident_id=incident_id,
         incident_type=incident_type,
+        ablations=ablations,
     )
 
     report = agent_state.get("final_report") or ""
@@ -163,6 +165,7 @@ def run_investigation(
         "final_report": agent_state.get("final_report"),
         "current_step": agent_state.get("current_step"),
         "evidence_ledger": agent_state.get("evidence_ledger", {}),
+        "tool_history": agent_state.get("tool_history", []),
     }
 
 

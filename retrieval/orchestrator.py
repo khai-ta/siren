@@ -1,5 +1,7 @@
 """LlamaIndex orchestration that ties all stores together"""
 
+import os
+
 from typing import Any, Dict, List, Optional
 
 from llama_index.core import Settings
@@ -66,7 +68,7 @@ class SirenQueryEngine:
         incident_type: Optional[str],
     ) -> List[Dict[str, Any]]:
         """Apply learned weights to candidates if incident_type available"""
-        if not incident_type:
+        if not incident_type or os.getenv("SIREN_DISABLE_WEIGHTS") == "1":
             return candidates
         return self.optimizer.apply_weights_to_query(candidates, source, incident_type)
 

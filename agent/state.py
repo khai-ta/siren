@@ -1,7 +1,7 @@
 """State schema for the autonomous investigation graph"""
 
 from operator import add
-from typing import Any, Annotated, TypedDict
+from typing import Any, Annotated, NotRequired, TypedDict
 
 
 class Hypothesis(TypedDict):
@@ -40,6 +40,8 @@ class InvestigationState(TypedDict):
     # Control
     max_steps: int
     should_conclude: bool
+    # Evaluation-only switches: no_rival, no_verifier
+    ablations: NotRequired[dict[str, bool]]
 
     # Output
     final_root_cause: str | None

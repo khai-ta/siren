@@ -309,10 +309,12 @@ def generate_metrics(
     duration_minutes: int = 60,
     tick_seconds: int = 10,
     incident_start_minute: int = 30,
+    start_time: datetime | None = None,
 ) -> List[Dict]:
     rows: List[Dict] = []
     total_ticks = int((duration_minutes * 60) / tick_seconds)
-    start_time = datetime.now(timezone.utc) - timedelta(minutes=duration_minutes)
+    if start_time is None:
+        start_time = datetime.now(timezone.utc) - timedelta(minutes=duration_minutes)
 
     bad_deploy_start_minute = random.randint(BAD_DEPLOY_MIN_ONSET, BAD_DEPLOY_MAX_ONSET)
     service_clock_skews = {

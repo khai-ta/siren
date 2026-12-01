@@ -82,6 +82,9 @@ def plan_investigation(state: InvestigationState) -> dict[str, Any]:
 
     hypotheses: list[Hypothesis] = [primary_hypothesis]
 
+    if state.get("ablations", {}).get("no_rival"):
+        competing_statement = ""
+
     if competing_statement:
         rival_hypothesis: Hypothesis = {
             "id": str(uuid.uuid4())[:8],
@@ -171,6 +174,14 @@ def investigate_step(state: InvestigationState) -> dict[str, Any]:
 @traceable(name="verify_hypothesis")
 def verify_hypothesis(state: InvestigationState) -> dict[str, Any]:
     """Verifier node that determines final root cause and confidence"""
+    if state.get("ablations", {}).get("no_verifier"):
+        # Ablation: skip the skeptical review and take the most confident hypothesis as-is
+        active = [h for h in state["hypotheses"] if h["status"] != "rejected"] or state["hypotheses"]
+        if not active:
+            return {"final_root_cause": state["origin_service"], "final_confidence": 0.5}
+        best = max(active, key=lambda h: h["confidence"])
+        return {"final_root_cause": best["statement"], "final_confidence": best["confidence"]}
+
     state_summary = _build_state_summary(state)
 
     response = _reasoning_llm.invoke(

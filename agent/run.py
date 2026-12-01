@@ -53,6 +53,7 @@ def run_investigation(
     incident_id: str | None = None,
     incident_type: str = "compute",
     max_steps: int = 15,
+    ablations: dict[str, bool] | None = None,
 ) -> dict[str, Any]:
     """Run a full agent investigation and return the final state"""
     incident_id = incident_id or str(uuid.uuid4())[:12]
@@ -70,6 +71,7 @@ def run_investigation(
         "tool_history": [],
         "evidence_ledger": {},
         "max_steps": max_steps,
+        "ablations": ablations or {},
         "should_conclude": False,
         "final_root_cause": None,
         "final_confidence": None,
