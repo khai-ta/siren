@@ -22,3 +22,9 @@ langchain-anthropic==0.1.23
 langsmith==0.1.147
 psycopg[binary,pool]==3.2.13
 dspy-ai==2.5.2
+python-dotenv
+# Compatibility pins: llama-index 0.11 / langchain 0.2 require numpy<2
+scipy>=1.14,<1.15
+pyarrow>=18,<20
+# openai 1.40 passes `proxies`, removed in httpx 0.28
+httpx<0.28
